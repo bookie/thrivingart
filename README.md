@@ -1,30 +1,24 @@
-# Thriving Art — 3D Masterpiece Gallery
+# Thriving Art — Pure 3D three.js Masterpiece Gallery
 
-Interactive three.js 3D reconstructions of the top three famous paintings from [HandmadePiece’s Top 100 Most Famous Paintings](https://www.handmadepiece.com/most-popular/top-100-most-famous-paintings.html):
+Interactive **100% pure three.js 3D synthesis** (zero photo or image textures) of the top three famous paintings from [HandmadePiece’s Top 100 Most Famous Paintings](https://www.handmadepiece.com/most-popular/top-100-most-famous-paintings.html):
 
-1. **01 — Starry Night** (*Vincent van Gogh, 1889*) — Displaced oil impasto relief with ~550 curved 3D brush ribbons along the swirling sky vortex, twinkling star and moon halos, and a sculpted foreground cypress.
-2. **02 — The Kiss** (*Gustav Klimt, 1907–1908*) — PBR 24k gold-leaf robes (masked cleanly off skin and meadow), ~360 bevelled 3D metallic mosaic tiles, 3D wildflower buds, and drifting gold dust.
-3. **03 — Girl with a Pearl Earring** (*Johannes Vermeer, c. 1665*) — Smooth chiaroscuro bas-relief portrait with Dutch oil varnish and a sculpted iridescent 3D baroque teardrop pearl (`LatheGeometry`).
+1. **01 — Starry Night** (*Vincent van Gogh, 1889*, [`paintings/starryNight.js`](paintings/starryNight.js)) — Over 2,500 curved 3D impasto brushstrokes flowing along an analytical double sky vortex, extruded crescent moon, 11 glowing 3D stars, mountain ridges, 14 miniature gabled cottages with lit windows, church steeple, and a 3D twisting foreground cypress.
+2. **02 — The Kiss** (*Gustav Klimt, 1907–1908*, [`paintings/theKiss.js`](paintings/theKiss.js)) — Sculpted porcelain lovers with ivy wreath wrapped in 24k metallic gold-leaf robes, 760+ bevelled 3D mosaic rectangles and circular floral medallions, 480 wildflower meadow blooms, golden vine tendrils, and drifting gold motes.
+3. **03 — Girl with a Pearl Earring** (*Johannes Vermeer, c. 1665*, [`paintings/pearlEarring.js`](paintings/pearlEarring.js)) — Mathematically sculpted 3D portrait bust with chiaroscuro vertex shading, luminous 3D eyes with sculpted eyelids, parted lips, wrapped ultramarine and golden-ochre silk turban, white Dutch collar, ochre jacket, and an iridescent 3D baroque teardrop pearl (`LatheGeometry`).
 
-## Inspection Controls
+## Inspection Modes
 
-- **Gallery** — Balanced museum track lighting with full color, PBR materials, and gentle motion.
-- **Raking Light** — Low-angle conservation side light revealing impasto ridges, gold mosaic bevels, and canvas relief.
-- **3D Sculpt** — Unpainted museum-plaster view exposing the underlying 3D geometry.
-- **Orbit / Zoom / Prev & Next** — Drag to orbit, use `+` / `−` / Reset buttons (page scroll is preserved), or switch pieces with the arrows or collection cards.
+- **Gallery** — Balanced museum track lighting with full synthesized colors and PBR shaders.
+- **Raking** — Low-angle side spotlight revealing brushstroke depth, mosaic bevels, and sculpted contours.
+- **Sculpt** — Unpainted museum-plaster clay view exposing the pure 3D geometry.
+- **Wireframe** — Live polygon wireframe view of every synthesized mesh.
 
 ## Local Development
 
-All three.js ES modules are vendored under `vendor/` so no bundler or build step is required.
+All three.js ES modules are vendored under `vendor/` so no bundler or build step is required, and card thumbnails are rendered live on startup directly from WebGL.
 
 ```bash
 python3 -m http.server 8080
-```
-
-To regenerate the PBR depth, normal, roughness, and gold-leaf metalness maps under `assets/` (requires Python 3 + Pillow):
-
-```bash
-python3 scripts/build_maps.py
 ```
 
 ## Hosting

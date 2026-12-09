@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Thriving Art — Famous Paintings Reimagined in 3D with three.js</title>
-  <meta name="description" content="Explore interactive 3D three.js reconstructions of the top three famous paintings: Van Gogh’s Starry Night, Klimt’s The Kiss, and Vermeer’s Girl with a Pearl Earring." />
+  <title>Thriving Art — Famous Paintings Synthesized in 3D with three.js</title>
+  <meta name="description" content="Explore interactive 3D reconstructions of the top three famous paintings — Van Gogh’s Starry Night, Klimt’s The Kiss, and Vermeer’s Girl with a Pearl Earring — synthesized purely in three.js with zero photo textures." />
   <meta name="theme-color" content="#f6f1ea" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.js" } }
@@ -23,7 +23,7 @@
     </a>
     <nav aria-label="Primary">
       <a href="#collection" id="nav-collection">Masterpieces</a>
-      <a href="#craft" id="nav-craft">Craft</a>
+      <a href="#craft" id="nav-craft">Synthesis</a>
       <a href="#contact" id="nav-contact" class="nav-cta">Contact</a>
     </nav>
   </header>
@@ -31,17 +31,17 @@
   <main>
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">3D Masterpiece Gallery</p>
-        <h1>Famous paintings, sculpted in three&nbsp;dimensions.</h1>
-        <p class="lede">The top three masterpieces — Van Gogh’s <em>Starry Night</em>, Klimt’s <em>The Kiss</em>, and Vermeer’s <em>Girl with a Pearl Earring</em> — rebuilt live in your browser with three.js relief, impasto lighting, and tactile depth.</p>
+        <p class="eyebrow">Pure 3D three.js Synthesis</p>
+        <h1>Famous paintings, built purely in three&nbsp;dimensions.</h1>
+        <p class="lede">No photos, no image textures. Every brushstroke, gold tile, and portrait curve in <em>Starry Night</em>, <em>The Kiss</em>, and <em>Girl with a Pearl Earring</em> is synthesized live in 3D geometry with three.js.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#collection" id="cta-explore">Explore the trio</a>
-          <a class="btn btn-ghost" href="#craft" id="cta-craft">How it’s built</a>
+          <a class="btn btn-ghost" href="#craft" id="cta-craft">How it’s synthesized</a>
         </div>
       </div>
 
       <figure class="stage" id="stage">
-        <canvas id="scene" role="img" aria-label="Interactive 3D painting in a museum gallery frame. Drag to orbit."></canvas>
+        <canvas id="scene" role="img" aria-label="Interactive 3D synthesized painting inside a museum frame. Drag to orbit."></canvas>
         <div class="stage-loading" id="stage-loading" aria-hidden="true"></div>
         <p class="no-webgl-msg">Your browser can’t display WebGL, so the live 3D gallery stage is unavailable.</p>
 
@@ -49,7 +49,7 @@
           <span class="piece-no" id="piece-no">01</span>
           <span>
             <strong id="piece-title">Starry Night</strong>
-            <span id="piece-meta">Vincent van Gogh, 1889 · Oil Impasto 3D</span>
+            <span id="piece-meta">Vincent van Gogh, 1889 · Pure 3D Impasto Synthesis</span>
           </span>
         </figcaption>
 
@@ -77,8 +77,9 @@
 
         <div class="modes" role="group" aria-label="Inspection mode">
           <button class="mode-btn" id="mode-gallery" type="button" data-mode="gallery" aria-pressed="true">Gallery</button>
-          <button class="mode-btn" id="mode-raking" type="button" data-mode="raking" aria-pressed="false">Raking Light</button>
-          <button class="mode-btn" id="mode-sculpt" type="button" data-mode="sculpt" aria-pressed="false">3D Sculpt</button>
+          <button class="mode-btn" id="mode-raking" type="button" data-mode="raking" aria-pressed="false">Raking</button>
+          <button class="mode-btn" id="mode-sculpt" type="button" data-mode="sculpt" aria-pressed="false">Sculpt</button>
+          <button class="mode-btn" id="mode-wireframe" type="button" data-mode="wireframe" aria-pressed="false">Wireframe</button>
         </div>
       </figure>
     </section>
@@ -86,14 +87,14 @@
     <section class="collection" id="collection" aria-labelledby="collection-title">
       <div class="section-head">
         <p class="eyebrow">Top 3 Masterpieces</p>
-        <h2 id="collection-title">Three icons, rebuilt in 3D</h2>
-        <p>Inspired by the top three works on HandmadePiece’s Top 100 Most Famous Paintings ranking. Select a painting to place its framed 3D reconstruction on the gallery stage.</p>
+        <h2 id="collection-title">Three icons, synthesized from scratch</h2>
+        <p>Inspired by the top three works on HandmadePiece’s Top 100 Most Famous Paintings ranking. Every thumbnail below is rendered live from the 3D WebGL scene itself — zero image files are used.</p>
       </div>
       <ol class="pieces">
         <li>
           <button class="piece-card" id="piece-0" type="button" data-piece="0" aria-pressed="true">
             <span class="piece-thumb">
-              <img src="assets/starry-night.jpg" alt="Starry Night by Vincent van Gogh" loading="lazy" />
+              <img id="thumb-0" alt="3D synthesized Starry Night by Vincent van Gogh" />
             </span>
             <span class="piece-body">
               <span class="piece-meta-row">
@@ -101,15 +102,15 @@
                 <span class="piece-artist">Vincent van Gogh · 1889 · MoMA</span>
               </span>
               <span class="piece-name">Starry Night</span>
-              <span class="piece-desc">Swirling impasto sky relief with 550 curved 3D brush ribbons, twinkling star halos, and a sculpted foreground cypress.</span>
+              <span class="piece-desc">Over 2,500 curved 3D impasto brush meshes flowing along a double sky vortex, extruded moon, glowing stars, village cottages, and a 3D foreground cypress.</span>
               <span class="piece-go">Inspect in 3D <span aria-hidden="true">→</span></span>
             </span>
           </button>
         </li>
         <li>
           <button class="piece-card" id="piece-1" type="button" data-piece="1" aria-pressed="false">
-            <span class="piece-thumb piece-thumb-kiss">
-              <img src="assets/the-kiss.jpg" alt="The Kiss by Gustav Klimt" loading="lazy" />
+            <span class="piece-thumb">
+              <img id="thumb-1" alt="3D synthesized The Kiss by Gustav Klimt" />
             </span>
             <span class="piece-body">
               <span class="piece-meta-row">
@@ -117,15 +118,15 @@
                 <span class="piece-artist">Gustav Klimt · 1907–1908 · Belvedere</span>
               </span>
               <span class="piece-name">The Kiss</span>
-              <span class="piece-desc">PBR 24k gold-leaf robes masked cleanly off skin, layered with 360 bevelled 3D metallic mosaic tiles and drifting gold dust.</span>
+              <span class="piece-desc">Sculpted porcelain lovers and ivy wreath wrapped in 24k metallic gold-leaf robes, 760 geometric mosaic tiles and floral medallions, and 480 wildflower blooms.</span>
               <span class="piece-go">Inspect in 3D <span aria-hidden="true">→</span></span>
             </span>
           </button>
         </li>
         <li>
           <button class="piece-card" id="piece-2" type="button" data-piece="2" aria-pressed="false">
-            <span class="piece-thumb piece-thumb-portrait">
-              <img src="assets/pearl-earring.jpg" alt="Girl with a Pearl Earring by Johannes Vermeer" loading="lazy" />
+            <span class="piece-thumb">
+              <img id="thumb-2" alt="3D synthesized Girl with a Pearl Earring by Johannes Vermeer" />
             </span>
             <span class="piece-body">
               <span class="piece-meta-row">
@@ -133,7 +134,7 @@
                 <span class="piece-artist">Johannes Vermeer · c. 1665 · Mauritshuis</span>
               </span>
               <span class="piece-name">Girl with a Pearl Earring</span>
-              <span class="piece-desc">Smooth Dutch chiaroscuro bas-relief portrait with varnished craquelure and a sculpted iridescent 3D baroque teardrop pearl.</span>
+              <span class="piece-desc">Mathematically sculpted 3D portrait bust with chiaroscuro vertex shading, wrapped ultramarine and ochre silk turban, white collar, and iridescent 3D pearl.</span>
               <span class="piece-go">Inspect in 3D <span aria-hidden="true">→</span></span>
             </span>
           </button>
@@ -143,26 +144,26 @@
 
     <section class="studio" id="craft" aria-labelledby="craft-title">
       <div class="studio-intro">
-        <p class="eyebrow">The craft</p>
-        <h2 id="craft-title">Paintings with depth you can turn in the&nbsp;light.</h2>
-        <p>Flat reproductions hide what makes oil paint and gold leaf unforgettable. Each masterpiece is layered into compositional relief maps, physically-based surface roughness and metalness channels, and real 3D geometry housed inside a custom mitered museum frame.</p>
+        <p class="eyebrow">Pure Synthesis</p>
+        <h2 id="craft-title">Built from geometry, light, and&nbsp;math.</h2>
+        <p>Instead of pasting flat images onto a plane, every element inside each shadowbox frame is modeled directly in code. Orbit sideways to look behind the foreground cypress, check the wireframe mesh topology, or strip all colors away in Sculpt mode.</p>
       </div>
       <ol class="process">
-        <li><span>01</span><h3>Relief</h3><p>Subdivided three.js canvas meshes follow smooth foreground-to-background depth fields, lifting cypress trees, robes, and portraits off the background.</p></li>
-        <li><span>02</span><h3>Material</h3><p>Custom tangent normal maps, matte skin masks, glossy oil varnish, and 24k metallic gold leaf react truthfully as the gallery light moves.</p></li>
-        <li><span>03</span><h3>Light</h3><p>Switch from balanced museum track lighting to low-angle conservation raking light, or strip away color to inspect the bare 3D sculpture.</p></li>
+        <li><span>01</span><h3>Geometry</h3><p>Extruded forms, analytical portrait meshes, curved silk ribbons, and thousands of instanced 3D brush daubs, tiles, and blossoms.</p></li>
+        <li><span>02</span><h3>Shading</h3><p>Vertex chiaroscuro gradients, PBR 24k metallic gold leaf, matte porcelain skin, glowing emissive star cores, and an iridescent pearl.</p></li>
+        <li><span>03</span><h3>Inspection</h3><p>Toggle between Gallery lighting, low-angle Raking light, unpainted Sculpt plaster, and Wireframe to verify every synthesized polygon.</p></li>
       </ol>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Commission a 3D study of your favorite&nbsp;painting.</h2>
-      <p>Interactive museum editions, web showcases, and custom three.js relief pieces.</p>
+      <p>Interactive museum editions, real-time web galleries, and custom three.js sculptures.</p>
       <a class="btn btn-primary btn-lg" href="mailto:hello@thrivingart.com" id="contact-email">hello@thrivingart.com</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Thriving Art · Top 3 public-domain classics reconstructed in three.js</span>
+    <span>© 2026 Thriving Art · 100% pure three.js 3D synthesis (zero photo textures)</span>
     <a href="#top" id="back-to-top">Back to top ↑</a>
   </footer>
 
