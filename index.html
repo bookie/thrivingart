@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Thriving Art — Interactive 3D Sculpture Studio</title>
-  <meta name="description" content="Thriving Art creates interactive digital sculptures rendered live in your browser with three.js. Explore the collection, turn each piece, and commission your own." />
+  <title>Thriving Art — Famous Paintings Reimagined in 3D with three.js</title>
+  <meta name="description" content="Explore interactive 3D three.js reconstructions of the top three famous paintings: Van Gogh’s Starry Night, Klimt’s The Kiss, and Vermeer’s Girl with a Pearl Earring." />
   <meta name="theme-color" content="#f6f1ea" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,8 +22,8 @@
       <span>Thriving Art</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#collection" id="nav-collection">Collection</a>
-      <a href="#studio" id="nav-studio">Studio</a>
+      <a href="#collection" id="nav-collection">Masterpieces</a>
+      <a href="#craft" id="nav-craft">Craft</a>
       <a href="#contact" id="nav-contact" class="nav-cta">Contact</a>
     </nav>
   </header>
@@ -31,88 +31,138 @@
   <main>
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">Digital sculpture studio</p>
-        <h1>Art that grows in three&nbsp;dimensions.</h1>
-        <p class="lede">Sculptures made with code and rendered live in your browser. Drag to turn each piece, and pick a finish to see it in a new light.</p>
+        <p class="eyebrow">3D Masterpiece Gallery</p>
+        <h1>Famous paintings, sculpted in three&nbsp;dimensions.</h1>
+        <p class="lede">The top three masterpieces — Van Gogh’s <em>Starry Night</em>, Klimt’s <em>The Kiss</em>, and Vermeer’s <em>Girl with a Pearl Earring</em> — rebuilt live in your browser with three.js relief, impasto lighting, and tactile depth.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#collection" id="cta-explore">Explore the collection</a>
-          <a class="btn btn-ghost" href="#contact" id="cta-commission">Commission a piece</a>
+          <a class="btn btn-primary" href="#collection" id="cta-explore">Explore the trio</a>
+          <a class="btn btn-ghost" href="#craft" id="cta-craft">How it’s built</a>
         </div>
       </div>
 
       <figure class="stage" id="stage">
-        <canvas id="scene" role="img" aria-label="Interactive 3D sculpture. Drag to rotate."></canvas>
+        <canvas id="scene" role="img" aria-label="Interactive 3D painting in a museum gallery frame. Drag to orbit."></canvas>
         <div class="stage-loading" id="stage-loading" aria-hidden="true"></div>
-        <p class="no-webgl-msg">Your browser can’t display WebGL, so the live sculpture is unavailable.</p>
+        <p class="no-webgl-msg">Your browser can’t display WebGL, so the live 3D gallery stage is unavailable.</p>
 
         <figcaption class="stage-caption" aria-live="polite">
           <span class="piece-no" id="piece-no">01</span>
           <span>
-            <strong id="piece-title">Bloom</strong>
-            <span id="piece-meta">Living form · Generative clay</span>
+            <strong id="piece-title">Starry Night</strong>
+            <span id="piece-meta">Vincent van Gogh, 1889 · Oil Impasto 3D</span>
           </span>
         </figcaption>
 
-        <div class="finish" role="group" aria-label="Choose a finish">
-          <button class="swatch" id="finish-terracotta" data-finish="terracotta" aria-pressed="true" title="Terracotta"><span style="--c:#c4623d"></span><em>Terracotta</em></button>
-          <button class="swatch" id="finish-gilded" data-finish="gilded" aria-pressed="false" title="Gilded"><span style="--c:#d2a04b"></span><em>Gilded</em></button>
-          <button class="swatch" id="finish-porcelain" data-finish="porcelain" aria-pressed="false" title="Porcelain"><span style="--c:#efe9df"></span><em>Porcelain</em></button>
+        <div class="stage-tools">
+          <p class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to orbit</p>
+          <div class="tool-buttons" role="group" aria-label="Camera controls">
+            <button class="icon-btn" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="reset-view" type="button" title="Reset view" aria-label="Reset camera view">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 9.5A5.5 5.5 0 1 1 6 13.4M4.5 5.5v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
 
-        <p class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to rotate</p>
+        <button class="stage-nav stage-prev" id="prev-piece" type="button" title="Previous painting" aria-label="Previous painting">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="stage-nav stage-next" id="next-piece" type="button" title="Next painting" aria-label="Next painting">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="modes" role="group" aria-label="Inspection mode">
+          <button class="mode-btn" id="mode-gallery" type="button" data-mode="gallery" aria-pressed="true">Gallery</button>
+          <button class="mode-btn" id="mode-raking" type="button" data-mode="raking" aria-pressed="false">Raking Light</button>
+          <button class="mode-btn" id="mode-sculpt" type="button" data-mode="sculpt" aria-pressed="false">3D Sculpt</button>
+        </div>
       </figure>
     </section>
 
     <section class="collection" id="collection" aria-labelledby="collection-title">
       <div class="section-head">
-        <p class="eyebrow">The collection</p>
-        <h2 id="collection-title">Three studies in growth</h2>
-        <p>Each piece is generated in real time, so no two moments look exactly alike. Pick one to put it on the stage.</p>
+        <p class="eyebrow">Top 3 Masterpieces</p>
+        <h2 id="collection-title">Three icons, rebuilt in 3D</h2>
+        <p>Inspired by the top three works on HandmadePiece’s Top 100 Most Famous Paintings ranking. Select a painting to place its framed 3D reconstruction on the gallery stage.</p>
       </div>
       <ol class="pieces">
-        <li><button class="piece-card" id="piece-0" data-piece="0" aria-pressed="true">
-          <span class="piece-num">01</span>
-          <span class="piece-name">Bloom</span>
-          <span class="piece-desc">A soft, breathing form that swells and folds like a seed about to open.</span>
-          <span class="piece-go">View on stage <span aria-hidden="true">→</span></span>
-        </button></li>
-        <li><button class="piece-card" id="piece-1" data-piece="1" aria-pressed="false">
-          <span class="piece-num">02</span>
-          <span class="piece-name">Orbit</span>
-          <span class="piece-desc">One continuous line that loops through itself, never ending and never repeating.</span>
-          <span class="piece-go">View on stage <span aria-hidden="true">→</span></span>
-        </button></li>
-        <li><button class="piece-card" id="piece-2" data-piece="2" aria-pressed="false">
-          <span class="piece-num">03</span>
-          <span class="piece-name">Lattice</span>
-          <span class="piece-desc">Hundreds of small tiles moving together in a ring, like a murmuration in clay.</span>
-          <span class="piece-go">View on stage <span aria-hidden="true">→</span></span>
-        </button></li>
+        <li>
+          <button class="piece-card" id="piece-0" type="button" data-piece="0" aria-pressed="true">
+            <span class="piece-thumb">
+              <img src="assets/starry-night.jpg" alt="Starry Night by Vincent van Gogh" loading="lazy" />
+            </span>
+            <span class="piece-body">
+              <span class="piece-meta-row">
+                <span class="piece-num">01</span>
+                <span class="piece-artist">Vincent van Gogh · 1889 · MoMA</span>
+              </span>
+              <span class="piece-name">Starry Night</span>
+              <span class="piece-desc">Swirling impasto sky relief with 550 curved 3D brush ribbons, twinkling star halos, and a sculpted foreground cypress.</span>
+              <span class="piece-go">Inspect in 3D <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="piece-card" id="piece-1" type="button" data-piece="1" aria-pressed="false">
+            <span class="piece-thumb piece-thumb-kiss">
+              <img src="assets/the-kiss.jpg" alt="The Kiss by Gustav Klimt" loading="lazy" />
+            </span>
+            <span class="piece-body">
+              <span class="piece-meta-row">
+                <span class="piece-num">02</span>
+                <span class="piece-artist">Gustav Klimt · 1907–1908 · Belvedere</span>
+              </span>
+              <span class="piece-name">The Kiss</span>
+              <span class="piece-desc">PBR 24k gold-leaf robes masked cleanly off skin, layered with 360 bevelled 3D metallic mosaic tiles and drifting gold dust.</span>
+              <span class="piece-go">Inspect in 3D <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="piece-card" id="piece-2" type="button" data-piece="2" aria-pressed="false">
+            <span class="piece-thumb piece-thumb-portrait">
+              <img src="assets/pearl-earring.jpg" alt="Girl with a Pearl Earring by Johannes Vermeer" loading="lazy" />
+            </span>
+            <span class="piece-body">
+              <span class="piece-meta-row">
+                <span class="piece-num">03</span>
+                <span class="piece-artist">Johannes Vermeer · c. 1665 · Mauritshuis</span>
+              </span>
+              <span class="piece-name">Girl with a Pearl Earring</span>
+              <span class="piece-desc">Smooth Dutch chiaroscuro bas-relief portrait with varnished craquelure and a sculpted iridescent 3D baroque teardrop pearl.</span>
+              <span class="piece-go">Inspect in 3D <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </li>
       </ol>
     </section>
 
-    <section class="studio" id="studio" aria-labelledby="studio-title">
+    <section class="studio" id="craft" aria-labelledby="craft-title">
       <div class="studio-intro">
-        <p class="eyebrow">The studio</p>
-        <h2 id="studio-title">Made with code, shaped by&nbsp;hand.</h2>
-        <p>Thriving Art brings a sculptor’s eye to the screen. Every piece starts as a sketch in a notebook, then gets refined line by line until it feels alive: it moves, catches light, and rewards a closer look.</p>
+        <p class="eyebrow">The craft</p>
+        <h2 id="craft-title">Paintings with depth you can turn in the&nbsp;light.</h2>
+        <p>Flat reproductions hide what makes oil paint and gold leaf unforgettable. Each masterpiece is layered into compositional relief maps, physically-based surface roughness and metalness channels, and real 3D geometry housed inside a custom mitered museum frame.</p>
       </div>
       <ol class="process">
-        <li><span>01</span><h3>Sketch</h3><p>Ideas start on paper, as gestures, rhythms and silhouettes.</p></li>
-        <li><span>02</span><h3>Sculpt</h3><p>Forms are built in code, with motion and material tuned by eye.</p></li>
-        <li><span>03</span><h3>Render</h3><p>Each piece runs live, ready for the web, an installation or a print.</p></li>
+        <li><span>01</span><h3>Relief</h3><p>Subdivided three.js canvas meshes follow smooth foreground-to-background depth fields, lifting cypress trees, robes, and portraits off the background.</p></li>
+        <li><span>02</span><h3>Material</h3><p>Custom tangent normal maps, matte skin masks, glossy oil varnish, and 24k metallic gold leaf react truthfully as the gallery light moves.</p></li>
+        <li><span>03</span><h3>Light</h3><p>Switch from balanced museum track lighting to low-angle conservation raking light, or strip away color to inspect the bare 3D sculpture.</p></li>
       </ol>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let’s make something that&nbsp;thrives.</h2>
-      <p>Commissions, exhibitions and collaborations are welcome.</p>
+      <h2 id="contact-title">Commission a 3D study of your favorite&nbsp;painting.</h2>
+      <p>Interactive museum editions, web showcases, and custom three.js relief pieces.</p>
       <a class="btn btn-primary btn-lg" href="mailto:hello@thrivingart.com" id="contact-email">hello@thrivingart.com</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Thriving Art</span>
+    <span>© 2026 Thriving Art · Top 3 public-domain classics reconstructed in three.js</span>
     <a href="#top" id="back-to-top">Back to top ↑</a>
   </footer>
 
